@@ -1,0 +1,13 @@
+{
+  "name": "cartelera-ritmos-del-valle",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "http-server public -a 127.0.0.1 -p 8080 -c-1",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.1",
+    "http-server": "14.1.1"
+  }
+}
