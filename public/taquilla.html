@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taquilla | Ritmos del Valle</title><link rel="stylesheet" href="estilos.css"><script type="module" src="taquilla.js"></script></head>
+<body>
+<header><p class="marca">Ritmos del Valle</p><nav aria-label="Taquilla">
+  <button type="button" data-seccion="eventos" aria-current="page">Eventos</button>
+  <button type="button" data-seccion="compras">Comprar boletas</button>
+  <button type="button" id="salir">Cerrar sesión</button>
+</nav></header>
+<main class="contenido">
+  <section id="eventos">
+    <h1>Próximos conciertos</h1>
+    <div class="carrusel" aria-label="Cartelera de conciertos"><div id="cartelera"></div></div>
+    <div class="controles"><button id="anterior" aria-label="Evento anterior">←</button><button id="pausa">Pausar carrusel</button><button id="siguiente" aria-label="Evento siguiente">→</button></div>
+  </section>
+  <section id="compras" hidden>
+    <h1>Venta de boletas</h1>
+    <div class="venta">
+      <div>
+        <form id="registro">
+          <label>Primer nombre<input name="nombre" required maxlength="50" autocomplete="off"></label>
+          <label>Primer apellido<input name="apellido" required maxlength="50" autocomplete="off"></label>
+          <label>Cédula<input name="cedula" inputmode="numeric" pattern="[0-9]{6,10}" required maxlength="10"></label>
+          <label>Concierto<select name="evento" required></select></label>
+          <label>Cantidad de boletas<input name="cantidad" type="number" min="0" max="3" step="1" required value="1"></label>
+          <button id="registrar">Registrar compra</button>
+        </form>
+        <label>Medio de pago<select id="pago" disabled>
+          <option value="">Selecciona un medio de pago</option>
+          <option>Tarjeta débito</option><option>Tarjeta de crédito</option><option>Punto de venta en físico</option>
+        </select></label>
+        <button id="nueva" hidden>Nueva compra</button>
+        <p id="estado" role="status"></p>
+      </div>
+      <aside class="comprobante" aria-labelledby="titulo-comprobante">
+        <h2 id="titulo-comprobante">Comprobante</h2><p id="detalle">Aquí aparecerá la compra registrada.</p>
+        <dl id="resumen"></dl>
+      </aside>
+    </div>
+  </section>
+</main>
+</body>
+</html>
